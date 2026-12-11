@@ -38,7 +38,7 @@ button{font:inherit}
 .nav{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;background:rgba(11,12,14,.86);backdrop-filter:blur(16px)}
 .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
 .brand{font-family:var(--display);font-weight:600;letter-spacing:-.045em;font-size:1.05rem}.brand span{color:var(--accent)}
-.navlinks{display:flex;gap:4px;align-items:center}.navlinks a{padding:9px 13px;color:var(--muted);font-size:.84rem;border-radius:8px}.navlinks a:hover{color:var(--text);background:var(--surface)}
+.menu-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--surface);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}.menu-toggle span{display:block;width:16px;height:1.5px;background:var(--text);transition:transform .2s ease}.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.25px) rotate(45deg)}.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}.navlinks{display:flex;gap:4px;align-items:center}.navlinks a{padding:9px 13px;color:var(--muted);font-size:.84rem;border-radius:8px}.navlinks a:hover{color:var(--text);background:var(--surface)}
 .nav-cta{border:1px solid var(--line)!important;color:var(--text)!important}
 .hero{padding:clamp(78px,10vw,132px) 0 96px;border-bottom:1px solid var(--line);min-height:calc(100vh - 72px);display:flex;align-items:center}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.45fr);gap:80px;align-items:end;width:100%}
@@ -59,7 +59,7 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acc
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}.contact h2{font-size:clamp(2.4rem,6vw,5.5rem);line-height:.95;letter-spacing:-.06em;margin:0}.contact h2 em{font-family:var(--serif);font-weight:400;color:var(--accent)}.contact-side{color:var(--muted)}.contact-side p{margin:0 0 22px}.contact-links{display:flex;flex-wrap:wrap;gap:8px}.contact-links a{border:1px solid var(--line);padding:9px 12px;border-radius:7px;font-size:.8rem}.contact-links a:hover{border-color:var(--accent);color:var(--accent)}
 footer{padding:28px 0;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:20px}.footer-links{display:flex;gap:15px}.footer-links a:hover{color:var(--text)}
 @media(max-width:850px){.hero-grid,.about,.contact,.now{grid-template-columns:1fr}.hero-note{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}.section-head{grid-template-columns:1fr;gap:8px;margin-bottom:35px}.deep-grid{grid-template-columns:1fr 1fr}.skills{grid-template-columns:1fr 1fr}.project{grid-template-columns:55px 1fr}.project-link{grid-column:2;justify-self:start}}
-@media(max-width:620px){.wrap{width:min(calc(100% - 28px),var(--max))}.nav-inner{height:62px}.navlinks a:not(.nav-cta){display:none}.hero{padding:82px 0 85px}.hero-grid{gap:45px}h1{font-size:clamp(3rem,17vw,5rem)}.hero-copy{font-size:1rem}.section{padding:78px 0}.deep-grid,.skills{grid-template-columns:1fr}.project{grid-template-columns:38px 1fr;gap:14px}.project-link{grid-column:2}.project:hover{padding-left:0;padding-right:0;background:none}.now-copy{font-size:1.12rem}footer{display:block}.footer-links{margin-top:12px}}
+@media(max-width:620px){.wrap{width:min(calc(100% - 28px),var(--max))}.nav-inner{height:62px;position:relative}.menu-toggle{display:flex}.navlinks{display:none;position:absolute;top:calc(100% + 8px);right:0;left:0;flex-direction:column;align-items:stretch;gap:3px;padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(17,19,23,.98);box-shadow:0 14px 35px rgba(0,0,0,.35)}.navlinks.is-open{display:flex}.navlinks a{padding:12px}.navlinks .nav-cta{border:0!important}.hero{padding:82px 0 85px}.hero-grid{gap:45px}h1{font-size:clamp(3rem,17vw,5rem)}.hero-copy{font-size:1rem}.section{padding:78px 0}.deep-grid,.skills{grid-template-columns:1fr}.project{grid-template-columns:38px 1fr;gap:14px}.project-link{grid-column:2}.project:hover{padding-left:0;padding-right:0;background:none}.now-copy{font-size:1.12rem}footer{display:block}.footer-links{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.project{transition:none}}
 </style>
 <script type="application/ld+json">
@@ -70,7 +70,8 @@ footer{padding:28px 0;color:var(--dim);font-size:.72rem;display:flex;justify-con
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Primary navigation"><div class="wrap nav-inner">
 <a class="brand" href="#">Boniface<span>.</span></a>
-<div class="navlinks"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a class="nav-cta" href="#contact">Contact</a></div>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-links" aria-label="Open navigation menu"><span></span><span></span></button>
+<div class="navlinks" id="primary-links"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a class="nav-cta" href="#contact">Contact</a></div>
 </div></nav>
 
 <main id="main">
@@ -141,6 +142,28 @@ footer{padding:28px 0;color:var(--dim);font-size:.72rem;display:flex;justify-con
 </div></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> Boniface Njuguna</span><div class="footer-links"><a href="#main">Back to top ↑</a><a href="https://github.com/bonifacenjuguna/Portfolio" target="_blank" rel="noopener">Source ↗</a></div></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const menuButton=document.querySelector(".menu-toggle");
+const navigation=document.getElementById("primary-links");
+function setMenuOpen(open){
+  menuButton.setAttribute("aria-expanded",String(open));
+  menuButton.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");
+  navigation.classList.toggle("is-open",open);
+}
+menuButton.addEventListener("click",()=>setMenuOpen(menuButton.getAttribute("aria-expanded")!=="true"));
+navigation.addEventListener("click",event=>{
+  if(event.target.closest("a")) setMenuOpen(false);
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&menuButton.getAttribute("aria-expanded")==="true"){
+    setMenuOpen(false);
+    menuButton.focus();
+  }
+});
+document.addEventListener("click",event=>{
+  if(!event.target.closest(".nav-inner")) setMenuOpen(false);
+});
+</script>
 </body>
 </html>
